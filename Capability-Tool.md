@@ -1,6 +1,6 @@
-#### 1.Capability Tool
 
-​	**You can register a capability with very little code. And It will auto sync to client.**
+
+​	You can register a capability with very little code. And It will auto sync to client.
 
 ​	A example to register entity capability :
 
