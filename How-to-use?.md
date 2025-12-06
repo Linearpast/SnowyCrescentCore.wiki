@@ -1,4 +1,4 @@
-###In repositories:
+### In repositories:
 
 ```java
 repositories {
@@ -9,7 +9,7 @@ repositories {
 }
 ```
 
-###In dependencies:
+### In dependencies:
 
 ```java
 dependencies {
