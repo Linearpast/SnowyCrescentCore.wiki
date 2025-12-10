@@ -25,9 +25,15 @@
   {
     "key": "sccore:example",
     "name": "example",
+    "priority": 0,
     "lyingType": "RIGHT",
     "heightModifier": 0.3,
-    "camY": -1.3,
+    "camPosOffset": {
+      "x": 0.0,
+      "y": -1.3,
+      "z": 0.0,
+      "relative": false
+    },
     "camPitch": -90.0,
     "camRoll": 90.0,
     "camYaw": 90.0,
@@ -53,7 +59,7 @@
   | name                      | Animation name, only allow "^[a-zA-Z0-9_-]+$"                |
   | lyingType                 | Preset some properties of the perspective, only "RIGHT", "LEFT", "FRONT", "BACK", discard the key to disable it |
   | heightModifier            | Will change bb height, it is multiply                        |
-  | camY                      | Will change eye height, it is addition                       |
+  | camPosOffset              | Change the camera position offset on first person when animation playing |
   | camPitch, camRoll, camYaw | The  first-person camera transformation                      |
   | withRide                  | When animation play with ride, it will run                   |
 
@@ -63,6 +69,13 @@
   | xRot, yRot          | When play animation with ride, the player's body rotation will be fixed here |
   | existTick           | When play animation with ride, the ride state will end after existTick, and auto finish the animation |
   | componentsAnimation | The all components animation with this animation             |
+
+  | camPosOffset Key | Description                                                  |
+  | ---------------- | ------------------------------------------------------------ |
+  | y                | When playing animation, the eye height will change according to it. (with addition) |
+  | x                | When playing animation, the x offset of the camera position. (See relative) |
+  | z                | When playing animation, the z offset of the camera position. (See relative) |
+  | relative         | When true, the x will change with relative to camera (left reduce, right increase), the z too (back reduce, front increase). Or when false, the x and z will change with the world coordinates. |
 
   You can put your animation json to datapacks:
 
@@ -88,6 +101,17 @@
   ```json
   {
     "key": "sccore:example",
+    "priority": 0,
+    "lyingType": "RIGHT",
+    "camPosOffset": {
+      "x": 0.0,
+      "y": -1.3,
+      "z": 0.0,
+      "relative": false
+    },
+    "camPitch": -90.0,
+    "camRoll": 90.0,
+    "camYaw": 90.0,
     "withRide": {
       "offset": {
         "x": 0.0,
@@ -103,8 +127,8 @@
     }
   }
   ```
-
-  It is almost same to animation, but the key less than.
+  
+  It is almost same to animation, but the key less than. (Without name and heightModifier)
 
   You can put your raw animation json to your resourcepacks:
 
