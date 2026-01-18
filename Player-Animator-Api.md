@@ -227,4 +227,25 @@
   }
   ```
 
-More information please implementation mod in your bulid.gradle. It has java doc.
+- Use Animation Api
+
+  ```java
+  //Use yourself server
+  MinecraftServer server;
+  //Use yourself player
+  Player player;
+  //Use yourself animation location
+  ResourceLocation location;
+  
+  AnimationJsonHelper jsonHelper = AnimationApi.getJsonHelper(server);
+  AnimationHelper helper = AnimationApi.getHelper(player);
+  AnimationDataHelper dataHelper = AnimationApi.getDataHelper();
+  AnimationServiceGetterHelper serviceHelper = AnimationApi.getServiceGetterHelper(location);
+  //It use to get all services
+  AnimationServiceGetterHelper serviceHelper1 = AnimationApi.getServiceGetterHelper();
+  ```
+
+  And you can get it function in source code.
+
+
+### More information please implementation mod in your bulid.gradle. It has java doc.
